@@ -783,6 +783,18 @@ footer {
 }
 .footer-copy { font-size: 0.7rem; color: rgba(255,255,255,0.15); font-family: 'Josefin Sans', sans-serif; }
 
+/* ── CONTACT MODAL ── */
+.cm{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.cm.on{display:flex}
+.cm-box{background:#0F1F16;border:1px solid rgba(29,158,117,.35);padding:2.4rem 2.6rem;max-width:420px;width:90%;text-align:center;position:relative}
+.cm-box h3{font-family:'Josefin Sans','Noto Sans KR',sans-serif;font-weight:300;font-size:1.4rem;margin-bottom:.6rem;color:#fff}
+.cm-mail{font-family:'Josefin Sans',sans-serif;color:var(--g-primary);font-size:1.15rem;letter-spacing:.05em;margin-bottom:1.6rem;user-select:all}
+.cm-btns{display:flex;flex-direction:column;gap:.7rem}
+.cm-btns a,.cm-btns button{font-family:'Noto Sans KR',sans-serif;font-size:.85rem;padding:.75rem 1rem;border:1px solid rgba(29,158,117,.4);background:transparent;color:#fff;cursor:pointer;text-decoration:none;transition:.2s}
+.cm-btns a.pri{background:var(--g-primary);color:var(--g-black);border-color:var(--g-primary)}
+.cm-btns a:hover,.cm-btns button:hover{background:var(--g-dark)}
+.cm-x{position:absolute;top:.6rem;right:1rem;background:none;border:none;color:rgba(255,255,255,.5);font-size:1.5rem;cursor:pointer}
+
 /* ── RESPONSIVE ── */
 @media (max-width: 1180px) {
   .seasons { grid-template-columns: repeat(2,1fr); }
@@ -874,8 +886,8 @@ footer {
     <button class="lang-btn active" onclick="setLang('ko')" id="btn-ko">KO</button>
     <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
   </div>
-  <a href="mailto:connect@gois.kr" class="nav-cta" data-ko>문의하기</a>
-  <a href="mailto:connect@gois.kr" class="nav-cta" data-en>Contact</a>
+  <a href="mailto:connect@gois.kr" class="nav-cta" data-ko onclick="openContact(event)">문의하기</a>
+  <a href="mailto:connect@gois.kr" class="nav-cta" data-en onclick="openContact(event)">Contact</a>
 </nav>
 
 <!-- ═══ HERO ═══ -->
@@ -2252,6 +2264,27 @@ window.addEventListener('scroll', () => {
       ? 'var(--g-primary)' : 'rgba(255,255,255,0.55)';
   });
 }, { passive: true });
+</script>
+<div class="cm" id="cm" onclick="if(event.target===this)closeContact()">
+  <div class="cm-box">
+    <button class="cm-x" onclick="closeContact()" aria-label="close">×</button>
+    <h3 data-ko>문의하기</h3><h3 data-en>Contact Us</h3>
+    <div class="cm-mail">connect@gois.kr</div>
+    <div class="cm-btns">
+      <a class="pri" href="mailto:connect@gois.kr" data-ko>메일 앱으로 보내기</a>
+      <a class="pri" href="mailto:connect@gois.kr" data-en>Open in mail app</a>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=connect@gois.kr" target="_blank" rel="noopener">Gmail</a>
+      <button onclick="copyMail(this)" data-ko>주소 복사</button>
+      <button onclick="copyMail(this)" data-en>Copy address</button>
+    </div>
+  </div>
+</div>
+<script>
+function openContact(e){e.preventDefault();document.getElementById('cm').classList.add('on');}
+function closeContact(){document.getElementById('cm').classList.remove('on');}
+function copyMail(b){const t=b.textContent;const done=()=>{b.textContent='✓ connect@gois.kr';setTimeout(()=>b.textContent=t,1600)};
+  if(navigator.clipboard){navigator.clipboard.writeText('connect@gois.kr').then(done,done)}else{done()}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeContact()});
 </script>
 </body>
 </html>
