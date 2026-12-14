@@ -1,0 +1,39 @@
+{
+  "_사용법": "새 기사는 articles 배열 맨 위에 _템플릿 형식으로 추가하세요. 화면에서는 자동으로 최신 날짜순으로 정렬됩니다. title, date, publisher, image를 채워야 카드가 완성됩니다. keywords는 기사당 5개를 넣으며 검색과 주제 필터에 쓰입니다. en.keywords는 keywords와 같은 순서로 적어 주세요. 마지막 항목 뒤에는 쉼표를 넣지 마세요.",
+  "_템플릿": {
+    "url": "https://기사주소",
+    "title": "기사 제목",
+    "date": "2026-12-01",
+    "author": "이름 (영문이름)",
+    "publisher": "언론사명",
+    "image": "https://썸네일 이미지 주소 (비우면 GOIS 기본 썸네일)",
+    "description": "한 줄 요약",
+    "keywords": ["키워드1", "키워드2", "키워드3", "키워드4", "키워드5"],
+    "en": {
+      "title": "English title",
+      "author": "English name",
+      "publisher": "Outlet name in English",
+      "description": "One-line summary in English",
+      "keywords": ["Keyword1", "Keyword2", "Keyword3", "Keyword4", "Keyword5"]
+    }
+  },
+  "articles": [
+    {
+      "url": "https://www.socialimpactnews.net/news/articleView.html?idxno=7810",
+      "title": "로컬브랜딩은 상품이 아니라 정체성이다",
+      "date": "2026-11-05",
+      "author": "원종호 (John)",
+      "publisher": "소셜임팩트뉴스",
+      "image": "https://cdn.socialimpactnews.net/news/thumbnail/202611/7810_15089_5549_v150.jpg",
+      "description": "지역을 상품처럼 파는 로컬브랜딩의 한계를 짚고, 바스크·몬드라곤 등의 사례를 통해 지역 정체성은 공동체가 함께 만들고 나누는 데서 자란다고 제안합니다.",
+      "keywords": ["로컬브랜딩", "바스크", "사회연대경제", "공동체", "몬드라곤"],
+      "en": {
+        "title": "Local Branding Is Identity, Not a Product",
+        "author": "John Won (GOIS)",
+        "publisher": "Social Impact News",
+        "description": "Why selling a region like a product falls short, and how cases such as the Basque Country and Mondragon show that local identity grows from what a community builds and shares together.",
+        "keywords": ["Local Branding", "Basque Country", "Social & Solidarity Economy", "Community", "Mondragon"]
+      }
+    }
+  ]
+}
