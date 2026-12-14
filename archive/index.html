@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOIS Archive</title>
+<meta property="og:title" content="GOIS Archive">
+<meta property="og:description" content="빌바오 배치 프로그램, 세미나, VivaTech, GOe까지. GOIS의 모든 활동을 한 곳에서.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' stroke='%231D9E75' stroke-width='2' fill='none' stroke-dasharray='61.3 20.4' transform='rotate(-58 16 16)'/><circle cx='16' cy='16' r='3' fill='%231D9E75'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;300;400&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1D9E75;--d:#0F6E56;--k:#0A130D;--card:#0F1F16;--w:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--k);color:#fff}
+nav{position:fixed;top:0;left:0;right:0;height:60px;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:rgba(10,19,13,.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(29,158,117,.15)}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-family:'Josefin Sans',sans-serif;letter-spacing:.25em;color:#fff;font-size:1.2rem}
+.logo svg{width:26px;height:26px}
+nav a.back{font-family:'Josefin Sans',sans-serif;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.55);text-decoration:none}
+nav a.back:hover{color:var(--p)}
+header{padding:130px 6% 40px;border-top:2px solid var(--p)}
+.eyebrow{font-family:'Josefin Sans',sans-serif;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--p)}
+h1{font-family:'Josefin Sans','Noto Sans KR',sans-serif;font-weight:100;font-size:clamp(2.4rem,6vw,4rem);margin:.8rem 0 1rem;line-height:1.1}
+header p{color:rgba(255,255,255,.45);max-width:620px;line-height:1.8;font-size:.92rem}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;padding:0 6% 2rem}
+.fb{font-family:'Noto Sans KR',sans-serif;font-size:.78rem;color:rgba(255,255,255,.55);background:none;border:1px solid rgba(255,255,255,.18);padding:.45rem 1.1rem;cursor:pointer;transition:.2s}
+.fb:hover{border-color:var(--p);color:var(--p)}
+.fb.on{background:var(--p);border-color:var(--p);color:var(--k)}
+main{padding:0 6% 100px}
+.group{margin-top:2.6rem}
+.group h2{font-family:'Josefin Sans','Noto Sans KR',sans-serif;font-weight:400;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--p);padding-bottom:.6rem;border-bottom:1px solid rgba(29,158,117,.2);margin-bottom:1.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid rgba(29,158,117,.12);border-left:2px solid var(--p);padding:1.5rem;text-decoration:none;color:inherit;transition:background .25s,transform .2s}
+a.card:hover{background:rgba(29,158,117,.07);transform:translateY(-3px)}
+.card.off{opacity:.6}
+.meta{display:flex;justify-content:space-between;align-items:center;font-family:'Josefin Sans',sans-serif;font-size:.68rem;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:.9rem}
+.tag{border:1px solid rgba(29,158,117,.35);color:var(--p);padding:.12rem .6rem;font-size:.66rem}
+.card h3{font-size:1rem;line-height:1.45;margin-bottom:.6rem}
+.card p{font-size:.82rem;line-height:1.7;color:rgba(255,255,255,.45);flex:1}
+.go{margin-top:1.1rem;font-family:'Josefin Sans',sans-serif;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--p)}
+.off .go{color:rgba(255,255,255,.3)}
+footer{padding:1.6rem 6%;border-top:1px solid rgba(29,158,117,.1);font-size:.7rem;color:rgba(255,255,255,.25);font-family:'Josefin Sans',sans-serif}
+.hide{display:none}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="https://gois.kr"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="38" stroke="#1D9E75" stroke-width="9" stroke-linecap="round" stroke-dasharray="179 60" transform="rotate(-58 50 50)"/><circle cx="50" cy="50" r="7" fill="#1D9E75"/></svg>GOIS</a>
+  <span><a class="back" href="https://gois.kr/insight" style="margin-right:1.6rem">Insight</a><a class="back" href="https://gois.kr">← gois.kr</a></span>
+</nav>
+
+<header>
+  <p class="eyebrow">Program Archive</p>
+  <h1>GOIS Archive</h1>
+  <p>빌바오 배치 프로그램부터 세미나, VivaTech, GOe까지. GOIS가 걸어온 모든 활동을 한 곳에서 찾아보세요. 카드를 누르면 각 활동의 상세 페이지로 이동합니다.</p>
+</header>
+
+<div class="filters">
+  <button class="fb on" data-f="all">전체</button>
+  <button class="fb" data-f="bilbao">BerriUp</button>
+  <button class="fb" data-f="event">글로벌 행사</button>
+  <button class="fb" data-f="seminar">세미나</button>
+  <button class="fb" data-f="goe">GOe</button>
+  <button class="fb" data-f="insight">Insight</button>
+</div>
+
+<main>
+  <section class="group" data-g="bilbao">
+    <h2>BerriUp · 빌바오 배치 프로그램 (Season 1–4)</h2>
+    <div class="grid">
+      <a class="card" href="https://gois.kr/bilbao01/">
+        <div class="meta"><span>SEASON 1 · 2026.01–03</span><span class="tag">빌바오 · MWC</span></div>
+        <h3>Seoul–Spain Open Innovation Summit — 빌바오 + 바르셀로나 MWC</h3>
+        <p>빌바오 현지 미팅과 MWC 2026 참여. 6개 스타트업, MOU 13건, 비즈니스 미팅 40건 이상.</p>
+        <span class="go">보러가기 →</span>
+      </a>
+      <a class="card" href="https://gois.kr/bilbao02/">
+        <div class="meta"><span>SEASON 2 · 2026.05–06</span><span class="tag">빌바오</span></div>
+        <h3>GOIS × Bilbao — Global Open Innovation Season 2</h3>
+        <p>빌바오 B Acceleration Week 참가, BerriUp 비즈니스 미팅, BAT Open Innovation Challenges.</p>
+        <span class="go">보러가기 →</span>
+      </a>
+      <a class="card" href="https://gois.kr/bilbao03/">
+        <div class="meta"><span>SEASON 3 · 2026.11</span><span class="tag">빌바오</span></div>
+        <h3>GOIS 2026 유럽 진출 프로그램</h3>
+        <p>시즌3 유럽 진출 프로그램 안내 페이지.</p>
+        <span class="go">보러가기 →</span>
+      </a>
+      <a class="card" href="https://gois.kr/bilbao03/bilbao.html">
+        <div class="meta"><span>SEASON 3 · 2026.11</span><span class="tag">빌바오</span></div>
+        <h3>GOIS Bilbao 2026 — BerriUp Open Innovation Week</h3>
+        <p>BerriUp 오픈이노베이션 위크 상세 프로그램.</p>
+        <span class="go">보러가기 →</span>
+      </a>
+      <div class="card off">
+        <div class="meta"><span>SEASON 4 · 2027.02</span><span class="tag">빌바오</span></div>
+        <h3>시즌4 — 빌바오</h3>
+        <p>2027년 2월 예정된 빌바오 배치 프로그램.</p>
+        <span class="go">페이지 준비중</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="group" data-g="event">
+    <h2>Global Events · 글로벌 행사</h2>
+    <div class="grid">
+      <a class="card" href="https://gois.kr/vivatech2026">
+        <div class="meta"><span>2026.06 · PARIS</span><span class="tag">VivaTech</span></div>
+        <h3>VivaTech 2026</h3>
+        <p>유럽 최대 스타트업·테크 행사 VivaTech 파리 참가 프로그램.</p>
+        <span class="go">보러가기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group" data-g="seminar">
+    <h2>Seminar · 세미나</h2>
+    <div class="grid">
+      <a class="card" href="https://gois.kr/seminar01/">
+        <div class="meta"><span>SEMINAR VOL.1</span><span class="tag">세미나</span></div>
+        <h3>GOIS 글로컬 오픈이노베이션 세미나 Vol.1</h3>
+        <p>BerriUp(바스크) Jon Ander, .dots(칠레) Maria Noel de la Paz가 유럽·중남미 진출 사례를 공유했습니다.</p>
+        <span class="go">보러가기 →</span>
+      </a>
+      <a class="card" href="https://gois.kr/seminar02/">
+        <div class="meta"><span>SEMINAR VOL.2 · 2026.09.22 · COEX</span><span class="tag">세미나</span></div>
+        <h3>대학, 로컬 지역의 오픈이노베이션 플랫폼이 되다</h3>
+        <p>2026 사회적가치 페스타 한국경영학회 세션. 몬드라곤에서 천안까지 대학과 지역의 오픈이노베이션을 이야기합니다.</p>
+        <span class="go">보러가기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group" data-g="goe">
+    <h2>GOe · 바스크 미식 × 푸드테크</h2>
+    <div class="grid">
+      <a class="card" href="https://gois.kr/tokyo2026">
+        <div class="meta"><span>2026 · TOKYO</span><span class="tag">GOe</span></div>
+        <h3>GOe 도쿄대회</h3>
+        <p>바스크 미식 산업과 푸드테크 스타트업을 잇는 오픈이노베이션 프로그램 GOe의 도쿄대회 페이지.</p>
+        <span class="go">보러가기 →</span>
+      </a>
+    </div>
+  </section>
+  <section class="group" data-g="insight">
+    <h2>Insight · 글과 인사이트</h2>
+    <div class="grid">
+      <a class="card" href="https://gois.kr/insight">
+        <div class="meta"><span>INSIGHT</span><span class="tag">Insight</span></div>
+        <h3>GOIS Insight</h3>
+        <p>GOIS가 쓰고 모은 글을 한곳에서 읽어보세요.</p>
+        <span class="go">보러가기 →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 GOIS · Glocal Open Innovation Studio · connect@gois.kr</footer>
+
+<script>
+document.querySelectorAll('.fb').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.fb').forEach(x=>x.classList.toggle('on',x===b));
+  const f=b.dataset.f;
+  document.querySelectorAll('.group').forEach(g=>g.classList.toggle('hide',f!=='all'&&g.dataset.g!==f));
+});
+</script>
+</body>
+</html>
