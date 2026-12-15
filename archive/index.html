@@ -86,18 +86,12 @@ footer{padding:1.6rem 6%;border-top:1px solid rgba(29,158,117,.1);font-size:.7re
         <p>시즌3 유럽 진출 프로그램 안내 페이지.</p>
         <span class="go">보러가기 →</span>
       </a>
-      <a class="card" href="https://gois.kr/bilbao03/bilbao.html">
-        <div class="meta"><span>SEASON 3 · 2026.11</span><span class="tag">빌바오</span></div>
-        <h3>GOIS Bilbao 2026 — BerriUp Open Innovation Week</h3>
-        <p>BerriUp 오픈이노베이션 위크 상세 프로그램.</p>
-        <span class="go">보러가기 →</span>
-      </a>
-      <div class="card off">
+      <a class="card" href="https://gois.kr/bilbao04">
         <div class="meta"><span>SEASON 4 · 2027.02</span><span class="tag">빌바오</span></div>
         <h3>시즌4 — 빌바오</h3>
-        <p>2027년 2월 예정된 빌바오 배치 프로그램.</p>
-        <span class="go">페이지 준비중</span>
-      </div>
+        <p>2027년 2월 빌바오 배치 프로그램.</p>
+        <span class="go">보러가기 →</span>
+      </a>
     </div>
   </section>
 
@@ -163,6 +157,8 @@ document.querySelectorAll('.fb').forEach(b=>b.onclick=()=>{
   const f=b.dataset.f;
   document.querySelectorAll('.group').forEach(g=>g.classList.toggle('hide',f!=='all'&&g.dataset.g!==f));
 });
+function applyHash(){const k=location.hash.slice(1);const b=document.querySelector('.fb[data-f="'+k+'"]');if(b)b.click();}
+applyHash();addEventListener('hashchange',applyHash);
 </script>
 </body>
 </html>
