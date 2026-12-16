@@ -164,7 +164,7 @@
     <div class="eyebrow">GOIS Insight</div>
     <h1 data-ko="현장에서 쓴 글로컬 인사이트" data-en="Glocal insights from the field">현장에서 쓴 글로컬 인사이트</h1>
     <p data-ko="GOIS 멤버들이 언론에 기고한 글을 모았습니다. 제목을 누르면 해당 언론사의 원문으로 이동합니다."
-       data-en="Columns by GOIS members published in the press. Select an article to read it in English via Google Translate, or open the Korean original.">GOIS 멤버들이 언론에 기고한 글을 모았습니다. 제목을 누르면 해당 언론사의 원문으로 이동합니다.</p>
+       data-en="Columns by GOIS members published in the press. Select an article to read the original on the publisher's site (in Korean).">GOIS 멤버들이 언론에 기고한 글을 모았습니다. 제목을 누르면 해당 언론사의 원문으로 이동합니다.</p>
   </div>
 </section>
 
@@ -231,7 +231,7 @@ window.GOIS_INSIGHT_PREVIEW = [
           shown: (n, t) => t === n ? `<b>${n}</b> articles` : `<b>${n}</b> of ${t} articles`, reset: 'Clear filters',
           more: (r) => `Load more (${r} left)`, emptyT: 'No matching articles', emptyD: 'Try a different search or filter.',
           noneT: 'No articles yet', noneD: 'Columns by GOIS members are coming soon.',
-          errT: 'Could not load articles', errD: 'Please try again shortly.', read: 'Read in English', noDate: 'Undated', original: 'Korean original',
+          errT: 'Could not load articles', errD: 'Please try again shortly.', read: 'Read original (Korean)', noDate: 'Undated', original: '',
           demo: 'Preview mode: opened as a local file, showing built-in preview data.' },
   };
 
@@ -311,7 +311,6 @@ window.GOIS_INSIGHT_PREVIEW = [
   const splitNames = (v) => (v ? String(v).split(/\s*[,;·/&]\s*/).filter(Boolean) : []);
   const label = (key, v) => (state.lang === 'en' && EN_LABEL[key].get(v)) || v;
   const L = (a, f) => (state.lang === 'en' && a.en && a.en[f]) || a[f] || '';
-  const translateUrl = (u) => `https://translate.google.com/translate?sl=ko&tl=en&hl=en&u=${encodeURIComponent(u)}`;
 
   function setData(articles) {
     state.data = articles.map((a) => {
@@ -391,7 +390,7 @@ window.GOIS_INSIGHT_PREVIEW = [
   function card(a) {
     const t = T[state.lang];
     const isEn = state.lang === 'en';
-    const href = isEn ? (a.en.url || translateUrl(a.url)) : a.url;
+    const href = (isEn && a.en.url) || a.url; // EN 화면도 원문(한국어)으로 연결. 공식 영문 기사가 있으면 en.url 사용
     const pub = L(a, 'publisher') || a.host;
     const title = L(a, 'title');
     const desc = L(a, 'description');
@@ -405,7 +404,6 @@ window.GOIS_INSIGHT_PREVIEW = [
         <div class="byline">
           <time datetime="${esc(a.date)}">${esc(fmtDate(a.date))}</time>
           ${L(a, 'author') ? `<span class="dot"></span><span class="who">${esc(L(a, 'author'))}</span>` : ''}
-          ${isEn && !a.en.url ? `<span class="dot"></span><a class="alt" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${t.original} ↗</a>` : ''}
           <span class="go">${t.read}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
         </div>
       </div></article></li>`;
